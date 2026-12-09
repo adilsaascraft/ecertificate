@@ -25,10 +25,9 @@ import {
 
 import {
   CERTIFICATE_TEMPLATES,
-  CERTIFICATE_TEXT_LAYOUTS,
-  type CertificateLayout,
+  type CertificateNamePosition,
+  type CertificatePaperTitlePosition,
 } from "@/lib/config/certificate-templates";
-
 
 // =========================================================
 // TYPES
@@ -45,14 +44,6 @@ interface CertificateRecord {
   data?: {
     paperTitle?: string;
   };
-}
-
-interface TextPosition {
-  centerX: number;
-  y: number;
-  maxWidth: number;
-  fontSize: number;
-  minFontSize: number;
 }
 
 // =========================================================
@@ -92,7 +83,7 @@ function drawCenteredText(
   page: ReturnType<PDFDocument["getPages"]>[number],
   text: string,
   font: PDFFont,
-  position: TextPosition,
+  position: CertificateNamePosition,
 ): void {
   const fontSize = getFittedFontSize(
     text,
@@ -156,42 +147,41 @@ function wrapText(
 }
 
 /**
- * Draws the delegate's name.
+ * Draws the delegate's name using certificate-specific positioning.
  */
 function drawDelegateName(
   page: ReturnType<PDFDocument["getPages"]>[number],
   name: string,
   font: PDFFont,
-  layout: CertificateLayout,
+  position: CertificateNamePosition,
 ): void {
-  const position = CERTIFICATE_TEXT_LAYOUTS[layout].name;
-
   drawCenteredText(page, name, font, position);
 }
 
 /**
- * Draws the paper title on the same baseline as the "Titled" label that is
- * already printed in the template PDF. This function never draws "Titled".
+ * Draws the paper title on the same baseline as the "Titled" label
+ * already printed in the template PDF.
  *
- * The title starts at the label's right edge (startX). If it does not fit on
- * one line it wraps to a second line that is aligned with startX.
+ * This function never draws "Titled".
+ * Long titles wrap to a maximum of two lines.
  */
 function drawPaperTitle(
   page: ReturnType<PDFDocument["getPages"]>[number],
   paperTitle: string,
   font: PDFFont,
+  position: CertificatePaperTitlePosition,
 ): void {
-  const position =
-    CERTIFICATE_TEXT_LAYOUTS.presentation.paperTitle;
-
   const title = paperTitle.trim();
   const maxWidth = position.rightX - position.startX;
 
   let fontSize: number = position.fontSize;
   let lines = wrapText(title, font, fontSize, maxWidth);
 
-  // Reduce font size only when the title would need more than two lines.
-  while (lines.length > 2 && fontSize > position.minFontSize) {
+  // Reduce font size only when the title needs more than two lines.
+  while (
+    lines.length > 2 &&
+    fontSize > position.minFontSize
+  ) {
     fontSize -= 0.5;
     lines = wrapText(title, font, fontSize, maxWidth);
   }
@@ -202,21 +192,16 @@ function drawPaperTitle(
     );
   }
 
-  // Line 1 shares the baseline of the printed "Titled" label.
-  // Line 2 (if any) sits below it, aligned with the title's start X.
-  // Keep both title lines at exactly the same horizontal position.
-const titleStartX = position.startX;
-
-lines.forEach((line, index) => {
-  page.drawText(line.trim(), {
-    x: titleStartX,
-    y: position.firstLineY - index * position.lineSpacing,
-    size: fontSize,
-    font,
+  // Both lines remain aligned with the printed "Titled" label.
+  lines.forEach((line, index) => {
+    page.drawText(line.trim(), {
+      x: position.startX,
+      y: position.firstLineY - index * position.lineSpacing,
+      size: fontSize,
+      font,
+    });
   });
-});
 }
-
 
 // =========================================================
 // PDF GENERATION
@@ -226,7 +211,8 @@ async function generateCertificatePDF(input: {
   templatePath: string;
   name: string;
   paperTitle?: string;
-  layout: CertificateLayout;
+  namePosition: CertificateNamePosition;
+  paperTitlePosition?: CertificatePaperTitlePosition;
 }): Promise<Uint8Array> {
   const templateBytes = await readFile(input.templatePath);
 
@@ -245,32 +231,38 @@ async function generateCertificatePDF(input: {
   const page = pages[0];
 
   // Embed Cinzel SemiBold for the recipient name.
-  // Place the font at: private/fonts/Cinzel-SemiBold.ttf
+  // Font location: private/fonts/Cinzel-SemiBold.ttf
   pdfDocument.registerFontkit(fontkit);
 
   const cinzelFontBytes = await readFile(
-    path.join(process.cwd(), "private", "fonts", "Cinzel-SemiBold.ttf"),
+    path.join(
+      process.cwd(),
+      "private",
+      "fonts",
+      "Cinzel-SemiBold.ttf",
+    ),
   );
 
   const nameFont = await pdfDocument.embedFont(cinzelFontBytes, {
     subset: true,
   });
 
-  // Keep certificate body typography clean and highly readable.
+  // Keep certificate body typography clean and readable.
   const titleFont = await pdfDocument.embedFont(
-  StandardFonts.HelveticaBold,
-);
+    StandardFonts.HelveticaBold,
+  );
 
-
+  // Draw recipient name using individual certificate positioning.
   drawDelegateName(
     page,
     input.name.trim(),
     nameFont,
-    input.layout,
+    input.namePosition,
   );
 
+  // Draw paper title only when provided.
   if (input.paperTitle) {
-    if (input.layout !== "presentation") {
+    if (!input.paperTitlePosition) {
       throw new Error(
         "This certificate template does not support a paper title.",
       );
@@ -280,6 +272,7 @@ async function generateCertificatePDF(input: {
       page,
       input.paperTitle.trim(),
       titleFont,
+      input.paperTitlePosition,
     );
   }
 
@@ -344,8 +337,7 @@ export async function GET(
       | Map<string, CertificateRecord>
       | undefined;
 
-    const certificateRecord =
-      certificateRecords?.get(key);
+    const certificateRecord = certificateRecords?.get(key);
 
     if (!certificateRecord?.isEligible) {
       return apiError(
@@ -358,13 +350,21 @@ export async function GET(
     const paperTitle =
       certificateRecord.data?.paperTitle?.trim();
 
-    if (
-      certificate.requiresPaperTitle &&
-      !paperTitle
-    ) {
+    if (certificate.requiresPaperTitle && !paperTitle) {
       return apiError(
         "The required paper title is not available for this certificate. Please contact the organizer.",
         { status: 422 },
+      );
+    }
+
+    if (certificate.requiresPaperTitle && !template.paperTitle) {
+      console.error(
+        `[CERTIFICATE_CONFIG_ERROR] Missing paper title positioning for ${key}`,
+      );
+
+      return apiError(
+        "Certificate template positioning is not configured correctly.",
+        { status: 500 },
       );
     }
 
@@ -383,7 +383,8 @@ export async function GET(
       paperTitle: certificate.requiresPaperTitle
         ? paperTitle
         : undefined,
-      layout: template.layout,
+      namePosition: template.name,
+      paperTitlePosition: template.paperTitle,
     });
 
     // 8. Update download tracking only after PDF generation.
@@ -391,57 +392,55 @@ export async function GET(
 
     const certificatePath = `certificates.${key}`;
 
-    
-const trackingUpdate = await Delegate.updateOne(
-  {
-    _id: delegate._id,
-    [`${certificatePath}.isEligible`]: true,
-  },
-  [
-    {
-      $set: {
-        [`${certificatePath}.isDownloaded`]: true,
-
-        [`${certificatePath}.downloadCount`]: {
-          $add: [
-            {
-              $ifNull: [
-                `$${certificatePath}.downloadCount`,
-                0,
-              ],
-            },
-            1,
-          ],
-        },
-
-        [`${certificatePath}.firstDownloadedAt`]: {
-          $ifNull: [
-            `$${certificatePath}.firstDownloadedAt`,
-            downloadedAt,
-          ],
-        },
-
-        [`${certificatePath}.lastDownloadedAt`]: downloadedAt,
-
-        [`${certificatePath}.downloadHistory`]: {
-          $concatArrays: [
-            {
-              $ifNull: [
-                `$${certificatePath}.downloadHistory`,
-                [],
-              ],
-            },
-            [{ downloadedAt }],
-          ],
-        },
+    const trackingUpdate = await Delegate.updateOne(
+      {
+        _id: delegate._id,
+        [`${certificatePath}.isEligible`]: true,
       },
-    },
-  ],
-  {
-    updatePipeline: true,
-  },
-);
+      [
+        {
+          $set: {
+            [`${certificatePath}.isDownloaded`]: true,
 
+            [`${certificatePath}.downloadCount`]: {
+              $add: [
+                {
+                  $ifNull: [
+                    `$${certificatePath}.downloadCount`,
+                    0,
+                  ],
+                },
+                1,
+              ],
+            },
+
+            [`${certificatePath}.firstDownloadedAt`]: {
+              $ifNull: [
+                `$${certificatePath}.firstDownloadedAt`,
+                downloadedAt,
+              ],
+            },
+
+            [`${certificatePath}.lastDownloadedAt`]: downloadedAt,
+
+            [`${certificatePath}.downloadHistory`]: {
+              $concatArrays: [
+                {
+                  $ifNull: [
+                    `$${certificatePath}.downloadHistory`,
+                    [],
+                  ],
+                },
+                [{ downloadedAt }],
+              ],
+            },
+          },
+        },
+      ],
+      {
+        updatePipeline: true,
+      },
+    );
 
     if (trackingUpdate.modifiedCount !== 1) {
       return apiError(

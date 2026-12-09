@@ -22,7 +22,7 @@ export interface CertificateConfig {
 }
 
 // ============================================================
-// CERTIFICATE CATEGORIES
+// CERTIFICATE CATEGORIES — 11 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATES = [
@@ -44,14 +44,6 @@ export const CERTIFICATES = [
     description: "Certificate for serving as an Oral and Poster Judge.",
     requiresPaperTitle: false,
   },
-  // {
-  //   key: "profferedPaperSession",
-  //   name: "Proffered Paper Session",
-  //   description: "Certificate for participation in the Proffered Paper Session.",
-  //   requiresPaperTitle: true,
-  //   titleLabel: "Paper Title",
-  //   titlePlaceholder: "Enter the proffered paper title",
-  // },
   {
     key: "breastContouringFaculty",
     name: "Faculty - Breast Contoring Workshop",
@@ -68,9 +60,7 @@ export const CERTIFICATES = [
     key: "yrofSharkTank",
     name: "Participated and Pitched in YROF 2026 Shark Tank Session",
     description: "Certificate for participation and pitching in the YROF Shark Tank Session.",
-    requiresPaperTitle: true,
-    titleLabel: "Project / Pitch Title",
-    titlePlaceholder: "Enter the project or pitch title",
+    requiresPaperTitle: false,
   },
   {
     key: "nationalQuiz",
@@ -115,7 +105,7 @@ export const CERTIFICATES = [
 export type CertificateKey =
   (typeof CERTIFICATES)[number]["key"];
 
-export const CERTIFICATE_COUNT_EXPECTED = 12;
+export const CERTIFICATE_COUNT_EXPECTED = 11;
 
 export const CURRENT_CERTIFICATE_COUNT = CERTIFICATES.length;
 
