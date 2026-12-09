@@ -34,10 +34,10 @@ export const CERTIFICATE_TEMPLATES: Record<
     layout: "appreciation",
   },
 
-  profferedPaperSession: {
-    fileName: "profferedPaperSession.pdf",
-    layout: "presentation",
-  },
+  // profferedPaperSession: {
+  //   fileName: "profferedPaperSession.pdf",
+  //   layout: "presentation",
+  // },
 
   breastContouringFaculty: {
     fileName: "breastContouringFaculty.pdf",

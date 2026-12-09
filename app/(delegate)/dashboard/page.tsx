@@ -233,11 +233,11 @@ export default function DelegateDashboardPage() {
       icon: Phone,
     },
     {
-      label: "Registered on",
+      label: "Certificate Issued",
       value: formatDate(profile?.createdAt),
       icon: CalendarDays,
     },
-  ].filter((item) => item.label !== "Registered on" || item.value);
+  ].filter((item) => item.label !== "Certificate Issued" || item.value);
 
   return (
     <main className="min-h-screen bg-[#f7f6f2] text-[#17243b]">

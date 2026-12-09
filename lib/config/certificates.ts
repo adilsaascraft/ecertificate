@@ -44,14 +44,14 @@ export const CERTIFICATES = [
     description: "Certificate for serving as an Oral and Poster Judge.",
     requiresPaperTitle: false,
   },
-  {
-    key: "profferedPaperSession",
-    name: "Proffered Paper Session",
-    description: "Certificate for participation in the Proffered Paper Session.",
-    requiresPaperTitle: true,
-    titleLabel: "Paper Title",
-    titlePlaceholder: "Enter the proffered paper title",
-  },
+  // {
+  //   key: "profferedPaperSession",
+  //   name: "Proffered Paper Session",
+  //   description: "Certificate for participation in the Proffered Paper Session.",
+  //   requiresPaperTitle: true,
+  //   titleLabel: "Paper Title",
+  //   titlePlaceholder: "Enter the proffered paper title",
+  // },
   {
     key: "breastContouringFaculty",
     name: "Faculty - Breast Contoring Workshop",

@@ -69,6 +69,24 @@ const STAT_CARDS = [
   { label: "Total downloads", icon: Activity },
 ];
 
+
+const getMobilePayload = (
+  countryCode: string,
+  nationalNumber: string
+) => {
+  const number = nationalNumber.trim();
+
+  if (!number) return undefined;
+
+  const code = countryCode.trim();
+
+  return {
+    countryCode: code.startsWith("+") ? code : `+${code}`,
+    nationalNumber: number,
+  };
+};
+
+
 export function AdminDashboard() {
   const router = useRouter();
 
@@ -191,15 +209,15 @@ export function AdminDashboard() {
           ])
       );
 
+      const mobile = getMobilePayload(
+        values.countryCode,
+        values.nationalNumber
+      );
+
       const payload = {
         name: values.name,
         email: values.email,
-        mobile: values.nationalNumber.trim()
-          ? {
-            countryCode: values.countryCode,
-            nationalNumber: values.nationalNumber,
-          }
-          : undefined,
+        mobile,
         certificates: certificatePayload,
       };
 
@@ -210,12 +228,7 @@ export function AdminDashboard() {
         await adminService.updateDelegate(selected.id, {
           name: values.name,
           email: values.email,
-          mobile: values.nationalNumber.trim()
-            ? {
-              countryCode: values.countryCode,
-              nationalNumber: values.nationalNumber,
-            }
-            : null,
+          mobile: mobile ?? null,
           certificates: Object.fromEntries(
             Object.entries(certs).map(([key, value]) => [
               key,
