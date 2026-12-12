@@ -1,5 +1,5 @@
 
-import { Award } from "lucide-react";
+import { Award, Headset, Phone } from "lucide-react";
 
 interface AppFooterProps {
   className?: string;
@@ -15,41 +15,61 @@ export function AppFooter({
       className={`portal-enter mt-6 overflow-hidden rounded-[22px] bg-[#142139] text-white shadow-lg shadow-[#17243b]/10 ${className}`}
       style={{ animationDelay }}
     >
-      <div className="h-[2px] bg-gradient-to-r from-transparent via-[#d8b36b] to-transparent" />
+      <div className="h-[3px] bg-gradient-to-r from-transparent via-[#d8b36b] to-transparent" />
 
-      <div className="grid gap-6 px-6 py-7 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-8">
-        {/* Conference branding */}
-        <div className="text-center sm:text-left">
+      <div className="grid gap-7 px-6 py-7 sm:grid-cols-3 sm:items-center sm:px-8">
+
+        {/* Certificate Support — First on mobile, right on laptop */}
+        <div className="order-1 text-center sm:col-start-3 sm:text-right">
+          <div className="flex items-center justify-center gap-2 sm:justify-end">
+            <Headset className="size-4 text-[#e4c47f]" />
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#e8c77b]">
+              Certificate Support
+            </p>
+          </div>
+
+          <p className="mt-2 text-sm font-bold text-white">
+            Mr. Sathwik V
+          </p>
+
+          <a
+            href="tel:+919397055082"
+            className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
+          >
+            <Phone className="size-4" />
+            +91 93970 55082
+          </a>
+        </div>
+
+        {/* Developer Branding — Second on mobile, center on laptop */}
+        <div className="order-2 text-center sm:col-start-2 sm:row-start-1">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            Designed &amp; Developed by
+          </p>
+
+          <p className="mt-2 text-sm font-extrabold tracking-wide text-[#e8c77b]">
+            SaaScraft Studio India Pvt. Ltd.
+          </p>
+        </div>
+
+        {/* Conference Branding — Third on mobile, left on laptop */}
+        <div className="order-3 border-t border-white/[0.08] pt-5 text-center sm:col-start-1 sm:row-start-1 sm:border-0 sm:pt-0 sm:text-left">
           <div className="flex items-center justify-center gap-2 sm:justify-start">
-            <Award className="size-4 text-[#e4c47f]" />
+            <Award className="size-5 text-[#e4c47f]" />
 
-            <p className="text-sm font-bold tracking-wide">
+            <p className="text-base font-extrabold tracking-wide">
               AROICON 2026
             </p>
           </div>
 
-          <p className="mt-1.5 text-xs text-slate-400">
+          <p className="mt-1.5 text-xs font-semibold text-slate-400">
             Official Certificate Download Portal
           </p>
-        </div>
 
-        {/* Divider */}
-        <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#d8b36b]/60 to-transparent sm:h-12 sm:w-px sm:bg-gradient-to-b" />
-
-        {/* Developer branding */}
-        <div className="text-center sm:text-right">
-          <p className="text-[11px] font-medium text-slate-400">
-            Designed &amp; Developed by
-          </p>
-
-          <p className="mt-1 text-[14px] font-bold tracking-wide text-[#e8c77b]">
-            SaaScraft Studio India Pvt. Ltd.
+          <p className="mt-4 text-[10px] font-medium tracking-wide text-slate-500">
+            © 2026 AROICON. All rights reserved.
           </p>
         </div>
-      </div>
-
-      <div className="border-t border-white/[0.07] px-6 py-3 text-center text-[10px] tracking-wide text-slate-500">
-        © 2026 AROICON. All rights reserved.
       </div>
     </footer>
   );
