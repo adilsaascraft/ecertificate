@@ -1,5 +1,5 @@
 
-import { Award, Headset, Phone } from "lucide-react";
+import { Award, Headset, Phone, Mail } from "lucide-react";
 
 interface AppFooterProps {
   className?: string;
@@ -17,6 +17,7 @@ export function AppFooter({
     >
       <div className="h-[3px] bg-gradient-to-r from-transparent via-[#d8b36b] to-transparent" />
 
+      {/* Three-column section */}
       <div className="grid gap-7 px-6 py-7 sm:grid-cols-3 sm:items-center sm:px-8">
 
         {/* Certificate Support — First on mobile, right on laptop */}
@@ -41,19 +42,31 @@ export function AppFooter({
           </a>
         </div>
 
-        {/* Developer Branding — Second on mobile, center on laptop */}
+        {/* Technical Support — Center */}
         <div className="order-2 text-center sm:col-start-2 sm:row-start-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
-            Designed &amp; Developed by
+          <div className="flex items-center justify-center gap-2">
+            <Headset className="size-4 text-[#e4c47f]" />
+
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#e8c77b]">
+              Technical Support
+            </p>
+          </div>
+
+          <p className="mt-2 text-sm font-bold text-white">
+            Mr. M A Rasheed
           </p>
 
-          <p className="mt-2 text-sm font-extrabold tracking-wide text-[#e8c77b]">
-            SaaScraft Studio India Pvt. Ltd.
-          </p>
+          <a
+            href="mailto:adil.rasheed@saascraft.studio"
+            className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
+          >
+            <Mail className="size-4" />
+            adil.rasheed@saascraft.studio
+          </a>
         </div>
 
         {/* Conference Branding — Third on mobile, left on laptop */}
-        <div className="order-3 border-t border-white/[0.08] pt-5 text-center sm:col-start-1 sm:row-start-1 sm:border-0 sm:pt-0 sm:text-left">
+        <div className="order-3 text-center sm:col-start-1 sm:row-start-1 sm:text-left">
           <div className="flex items-center justify-center gap-2 sm:justify-start">
             <Award className="size-5 text-[#e4c47f]" />
 
@@ -70,6 +83,17 @@ export function AppFooter({
             © 2026 AROICON. All rights reserved.
           </p>
         </div>
+      </div>
+
+      {/* Full-width divider below all three columns */}
+      <div className="border-t border-white/[0.10] px-6 py-5 text-center">
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+          Designed &amp; Developed by
+        </p>
+
+        <p className="mt-2 text-sm font-extrabold tracking-wide text-[#e8c77b]">
+          SaaScraft Studio India Pvt. Ltd.
+        </p>
       </div>
     </footer>
   );

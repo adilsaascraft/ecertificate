@@ -17,6 +17,7 @@ import {
   Loader2,
   LogOut,
   Pencil,
+  RefreshCw,
   Search,
   ShieldCheck,
   Trash2,
@@ -91,6 +92,7 @@ export function AdminDashboard() {
   const router = useRouter();
 
   const [data, setData] = useState<AdminDashboardData | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(false);
@@ -113,31 +115,45 @@ export function AdminDashboard() {
     defaultValues: { countryCode: "+91" },
   });
 
-  const load = useCallback(async () => {
-    if (!getAdminKey()) {
-      router.replace("/admin/login");
-      return;
-    }
 
-    setBusy(true);
-
-    try {
-      const result = await adminService.dashboard(page, search);
-      setData(result);
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Unable to load admin dashboard."
-      );
-
+  const load = useCallback(
+    async (options?: { silent?: boolean }) => {
       if (!getAdminKey()) {
         router.replace("/admin/login");
+        return;
       }
-    } finally {
-      setBusy(false);
-    }
-  }, [page, search, router]);
+
+      const silent = options?.silent ?? false;
+
+      if (silent) {
+        setRefreshing(true);
+      } else {
+        setBusy(true);
+      }
+
+      try {
+        const result = await adminService.dashboard(page, search);
+        setData(result);
+      } catch (error) {
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : "Unable to load admin dashboard."
+        );
+
+        if (!getAdminKey()) {
+          router.replace("/admin/login");
+        }
+      } finally {
+        if (silent) {
+          setRefreshing(false);
+        } else {
+          setBusy(false);
+        }
+      }
+    },
+    [page, search, router]
+  );
 
   useEffect(() => {
     const timer = window.setTimeout(() => void load(), 250);
@@ -345,14 +361,22 @@ export function AdminDashboard() {
             </div>
           </div>
 
+
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 rounded-full border border-[#e8e3d9] bg-[#f9f8f5] px-4 py-2 sm:flex">
-              <span className="size-2 rounded-full bg-emerald-500" />
-              <ShieldCheck className="size-4 text-[#a77b35]" />
-              <span className="text-xs font-semibold text-[#43516a]">
-                Organizer access
-              </span>
-            </div>
+            <Button
+              variant="outline"
+              size="default"
+              title="Refresh dashboard"
+              aria-label="Refresh dashboard"
+              onClick={() => void load({ silent: true })}
+              disabled={refreshing || busy}
+              className="h-10 gap-2 rounded-xl border-[#e4dfd5] bg-white px-4 text-[#a77b35] shadow-sm transition-all hover:border-[#d8b36b] hover:bg-[#f8f3e8] hover:text-[#17243b]"
+            >
+              <RefreshCw
+                className={`size-4 shrink-0 ${refreshing ? "animate-spin" : ""}`}
+              />
+              Refresh
+            </Button>
 
             <Button
               variant="outline"
@@ -363,6 +387,7 @@ export function AdminDashboard() {
               Sign out
             </Button>
           </div>
+
         </div>
       </header>
 
