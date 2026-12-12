@@ -317,7 +317,7 @@ export default function DelegateDashboardPage() {
               </p>
 
               <h1 className="mt-2 max-w-2xl break-words text-[32px] font-semibold leading-tight tracking-[-0.035em] sm:text-[42px] lg:text-[46px]">
-               Dr {profile?.name ?? "Delegate"}
+               {profile?.name ?? "Delegate"}
               </h1>
 
               <p className="mt-4 max-w-xl text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-7">
