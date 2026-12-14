@@ -185,11 +185,13 @@ export default function LoginPage() {
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-900">
-                    Your certificates are ready!
+                  <p className="text-sm font-bold text-slate-900 sm:text-base">
+                    Looking for your AROICON 2026 certificate?
                   </p>
-                  <p className="mt-0.5 text-md font-semibold leading-5 text-slate-500">
-                    Check available and upcoming certificate categories.
+
+                  <p className="mt-1 text-xs font-medium leading-5 text-slate-600 sm:text-sm">
+                    Check which certificates are available for download and which
+                    categories will be released soon.
                   </p>
                 </div>
               </div>
@@ -204,7 +206,7 @@ export default function LoginPage() {
                   />
                 }
               >
-                View Categories
+                Certificate List
                 <ArrowRight className="ml-1 size-3.5" />
               </DialogTrigger>
             </div>
