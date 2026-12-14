@@ -166,10 +166,10 @@ export default function LoginPage() {
 
   return (
     <>
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f5f6fa] px-4 py-4 sm:px-6 lg:px-10">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 -top-40 size-[450px] rounded-full bg-orange-200/30 blur-[100px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 size-[500px] rounded-full bg-indigo-200/30 blur-[120px]" />
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f5f6fa] px-4 py-4 sm:px-6 lg:px-10">
+        {/* Background decoration */}
+        <div className="pointer-events-none absolute -left-40 -top-40 size-[450px] rounded-full bg-orange-200/30 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-40 -right-40 size-[500px] rounded-full bg-indigo-200/30 blur-[120px]" />
 
         <div className="relative flex w-full max-w-6xl flex-col gap-5">
 
@@ -230,20 +230,19 @@ export default function LoginPage() {
                   </DialogTitle>
 
                   <DialogDescription className="max-w-xl text-sm leading-6 text-slate-300">
-                    Explore the certificates available for download and the categories
-                    that will be released soon.
+                    Explore the certificate categories currently listed in the portal. Individual download availability depends on your eligibility.
                   </DialogDescription>
                 </DialogHeader>
 
                 <div className="relative z-10 mt-5 flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
                     <CheckCircle2 className="size-3.5" />
-                    2 Available
+                    6 Available
                   </span>
 
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
                     <Clock3 className="size-3.5" />
-                    9 Coming Soon
+                    5 Coming Soon
                   </span>
                 </div>
               </div>
@@ -273,6 +272,29 @@ export default function LoginPage() {
                           "Certificate of participation for delegates.",
                         icon: Users,
                       },
+
+                      {
+                        title: "Judge – Oral & Poster",
+                        description: "Certificate of appreciation for judges of oral and poster presentations.",
+                        icon: Gavel,
+                      },
+                      {
+                        title: "AROICON 2026 National Quiz Competition",
+                        description: "Certificate acknowledging participation in the national quiz competition.",
+                        icon: Trophy,
+                      },
+                      {
+                        title: "Poster Proffered Paper",
+                        description:
+                          "Presented poster proffered paper. Paper title required.",
+                        icon: FileText,
+                      },
+                      {
+                        title: "Oral Proffered Paper",
+                        description:
+                          "Presented oral proffered paper. Paper title required.",
+                        icon: Presentation,
+                      },
                     ].map((item) => {
                       const Icon = item.icon;
 
@@ -290,9 +312,11 @@ export default function LoginPage() {
                               {item.title}
                             </p>
 
-                            <p className="mt-1 text-xs leading-5 text-slate-500">
-                              {item.description}
-                            </p>
+                            {item.description && (
+                              <p className="mt-1 text-xs leading-5 text-slate-500">
+                                {item.description}
+                              </p>
+                            )}
 
                             <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
                               <BadgeCheck className="size-3" />
@@ -324,10 +348,7 @@ export default function LoginPage() {
                         title: "Delegate – ADCO Pre-Conference Workshop",
                         icon: Users,
                       },
-                      {
-                        title: "Judge – Oral & Poster",
-                        icon: Gavel,
-                      },
+
                       {
                         title: "Faculty – Breast Contouring Workshop",
                         icon: GraduationCap,
@@ -341,22 +362,7 @@ export default function LoginPage() {
                         description: "Participated and pitched in the session.",
                         icon: Trophy,
                       },
-                      {
-                        title: "AROICON 2026 National Quiz Competition",
-                        icon: Trophy,
-                      },
-                      {
-                        title: "Poster Proffered Paper",
-                        description:
-                          "Presented poster proffered paper. Paper title required.",
-                        icon: FileText,
-                      },
-                      {
-                        title: "Oral Proffered Paper",
-                        description:
-                          "Presented oral proffered paper. Paper title required.",
-                        icon: Presentation,
-                      },
+
                     ].map((item) => {
                       const Icon = item.icon;
 
@@ -402,276 +408,283 @@ export default function LoginPage() {
           </Dialog>
 
 
-        <div className="relative grid w-full overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_30px_100px_-30px_rgba(15,23,42,0.22)] lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative grid w-full overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_30px_100px_-30px_rgba(15,23,42,0.22)] lg:grid-cols-[1.05fr_0.95fr]">
 
-          {/* ================================================= */}
-          {/* LEFT BRAND PANEL */}
-          {/* ================================================= */}
+            {/* ================================================= */}
+            {/* LEFT BRAND PANEL */}
+            {/* ================================================= */}
 
-          <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#101b35] via-[#172746] to-[#263d61] p-8 text-white lg:flex lg:flex-col lg:justify-between xl:p-10">
+            <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#101b35] via-[#172746] to-[#263d61] p-8 text-white lg:flex lg:flex-col lg:justify-between xl:p-10">
 
-            {/* Decorative elements */}
-            <div className="pointer-events-none absolute -right-32 -top-32 size-[420px] rounded-full border border-white/10" />
-            <div className="pointer-events-none absolute -right-16 -top-16 size-[290px] rounded-full border border-white/10" />
-            <div className="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-orange-500/10 blur-3xl" />
+              {/* Decorative elements */}
+              <div className="pointer-events-none absolute -right-32 -top-32 size-[420px] rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute -right-16 -top-16 size-[290px] rounded-full border border-white/10" />
+              <div className="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-orange-500/10 blur-3xl" />
 
-            <div className="relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 shadow-lg shadow-orange-500/20">
-                  <Award className="size-6 text-white" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 shadow-lg shadow-orange-500/20">
+                    <Award className="size-6 text-white" />
+                  </div>
+
+                  <div>
+                    <p className="text-lg font-bold tracking-wide">AROICON 2026</p>
+                    <p className="text-xs font-medium tracking-[0.2em] text-slate-400">
+                      CERTIFICATE PORTAL
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-10 max-w-md xl:mt-14">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-300/20 bg-orange-400/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-orange-300">
+                    <Sparkles className="size-3.5" />
+                    YOUR ACHIEVEMENT, RECOGNIZED
+                  </div>
+
+                  <h1 className="text-3xl font-bold leading-[1.2] tracking-tight xl:text-4xl">
+                    Every contribution deserves
+                    <span className="mt-1 block bg-gradient-to-r from-orange-300 to-orange-500 bg-clip-text text-transparent">
+                      recognition.
+                    </span>
+                  </h1>
+
+                  <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">
+                    Access your official AROICON 2026 certificates in one place.
+                    Sign in securely and download your certificates whenever you
+                    need them.
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-8 space-y-4">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10">
+                    <ShieldCheck className="size-5 text-emerald-300" />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-semibold">Secure access</p>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      Verification through your registered contact details
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <CheckCircle2 className="size-4 text-orange-400" />
+                  Official digital certificates
+                  <span className="text-slate-600">•</span>
+                  Easy access
+                </div>
+              </div>
+            </section>
+
+            {/* ================================================= */}
+            {/* RIGHT LOGIN PANEL */}
+            {/* ================================================= */}
+
+            <section className="flex flex-col justify-center px-6 py-6 sm:px-10 lg:px-12 xl:px-16">
+
+              {/* Mobile branding */}
+              <div className="mb-6 flex items-center gap-3 lg:hidden">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600">
+                  <Award className="size-5 text-white" />
                 </div>
 
                 <div>
-                  <p className="text-lg font-bold tracking-wide">AROICON 2026</p>
-                  <p className="text-xs font-medium tracking-[0.2em] text-slate-400">
+                  <p className="font-bold text-slate-900">AROICON 2026</p>
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-slate-500">
                     CERTIFICATE PORTAL
                   </p>
                 </div>
               </div>
 
-              <div className="mt-10 max-w-md xl:mt-14">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-300/20 bg-orange-400/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-orange-300">
-                  <Sparkles className="size-3.5" />
-                  YOUR ACHIEVEMENT, RECOGNIZED
+              <div className="mx-auto w-full max-w-md">
+
+                <div className="mb-5">
+                  <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                    <Fingerprint className="size-5" />
+                  </div>
+
+                  <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
+                    Delegate Access
+                  </p>
+
+                  <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[30px]">
+                    Welcome back
+                  </h2>
+
+                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                    Sign in using your registered email address or mobile number.
+                    We&apos;ll send you a one-time verification code.
+                  </p>
                 </div>
 
-                <h1 className="text-3xl font-bold leading-[1.2] tracking-tight xl:text-4xl">
-                  Every contribution deserves
-                  <span className="mt-1 block bg-gradient-to-r from-orange-300 to-orange-500 bg-clip-text text-transparent">
-                    recognition.
-                  </span>
-                </h1>
+                {/* LOGIN METHOD TABS */}
 
-                <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">
-                  Access your official AROICON 2026 certificates in one place.
-                  Sign in securely and download your certificates whenever you
-                  need them.
-                </p>
-              </div>
-            </div>
+                <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMethod("email");
+                      setError("");
+                    }}
+                    disabled={isLoading}
+                    aria-pressed={method === "email"}
+                    className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all duration-200 ${method === "email"
+                      ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70"
+                      : "text-slate-500 hover:text-slate-800"
+                      }`}
+                  >
+                    <Mail className="size-4" />
+                    Email
+                  </button>
 
-            <div className="relative z-10 mt-8 space-y-4">
-              <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10">
-                  <ShieldCheck className="size-5 text-emerald-300" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMethod("mobile");
+                      setError("");
+                    }}
+                    disabled={isLoading}
+                    aria-pressed={method === "mobile"}
+                    className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all duration-200 ${method === "mobile"
+                      ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70"
+                      : "text-slate-500 hover:text-slate-800"
+                      }`}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      className="size-4"
+                      aria-hidden="true"
+                    >
+                      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                      <path d="M10 18h4" />
+                    </svg>
+                    Mobile
+                  </button>
                 </div>
 
-                <div>
-                  <p className="text-sm font-semibold">Secure access</p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Verification through your registered contact details
+                {/* LOGIN FORM */}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+
+                  {method === "email" ? (
+                    <div className="space-y-2">
+                      <Label
+                        htmlFor="email"
+                        className="text-sm font-semibold text-slate-700"
+                      >
+                        Registered email address
+                      </Label>
+
+                      <div className="relative">
+                        <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400" />
+
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder="you@example.com"
+                          value={email}
+                          onChange={(event) => {
+                            setEmail(event.target.value);
+                            setError("");
+                          }}
+                          autoComplete="email"
+                          disabled={isLoading}
+                          className="h-12 rounded-xl border-slate-200 bg-slate-50/70 pl-12 text-sm shadow-none transition-all placeholder:text-slate-400 focus-visible:border-orange-400 focus-visible:ring-orange-400/20"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <Label
+                        htmlFor="mobile-number"
+                        className="text-sm font-semibold text-slate-700"
+                      >
+                        Registered mobile number
+                      </Label>
+
+                      <div className="phone-input-shell flex h-12 items-center rounded-xl border border-slate-200 bg-slate-50/70 px-3 transition-all focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-400/20">
+                        <PhoneInput
+                          id="mobile-number"
+                          international
+                          defaultCountry={selectedCountry}
+                          onCountryChange={(country) => {
+                            if (country) {
+                              setSelectedCountry(country);
+                            }
+                          }}
+                          countryCallingCodeEditable={false}
+                          value={phoneNumber}
+                          onChange={(value) => {
+                            setPhoneNumber(value);
+                            setError("");
+                          }}
+                          disabled={isLoading}
+                          placeholder="Enter mobile number"
+                          className="flex w-full items-center gap-2"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ERROR */}
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+                    >
+                      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-red-500" />
+                      <p>{error}</p>
+                    </div>
+                  )}
+
+                  {/* SUBMIT */}
+
+                  <Button
+                    type="submit"
+                    disabled={isLoading}
+                    className="group h-12 w-full rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 hover:shadow-xl hover:shadow-orange-500/25 disabled:translate-y-0 disabled:opacity-60"
+                  >
+                    {isLoading ? (
+                      <>
+                        <span className="mr-2 size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        Sending verification code...
+                      </>
+                    ) : (
+                      <>
+                        Send verification code
+                        <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+
+                {/* SECURITY NOTE */}
+
+                <div className="mt-5 flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3">
+                  <LockKeyhole className="mt-0.5 size-4 shrink-0 text-slate-400" />
+
+                  <p className="text-xs leading-5 text-slate-500">
+                    Your account is protected with OTP verification. Never share
+                    your verification code with anyone.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-xs text-slate-400">
-                <CheckCircle2 className="size-4 text-orange-400" />
-                Official digital certificates
-                <span className="text-slate-600">•</span>
-                Easy access
-              </div>
-            </div>
-          </section>
+            </section>
+          </div>
 
-          {/* ================================================= */}
-          {/* RIGHT LOGIN PANEL */}
-          {/* ================================================= */}
-
-          <section className="flex flex-col justify-center px-6 py-6 sm:px-10 lg:px-12 xl:px-16">
-
-            {/* Mobile branding */}
-            <div className="mb-6 flex items-center gap-3 lg:hidden">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600">
-                <Award className="size-5 text-white" />
-              </div>
-
-              <div>
-                <p className="font-bold text-slate-900">AROICON 2026</p>
-                <p className="text-[10px] font-semibold tracking-[0.18em] text-slate-500">
-                  CERTIFICATE PORTAL
-                </p>
-              </div>
-            </div>
-
-            <div className="mx-auto w-full max-w-md">
-
-              <div className="mb-5">
-                <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                  <Fingerprint className="size-5" />
-                </div>
-
-                <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
-                  Delegate Access
-                </p>
-
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[30px]">
-                  Welcome back
-                </h2>
-
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Sign in using your registered email address or mobile number.
-                  We&apos;ll send you a one-time verification code.
-                </p>
-              </div>
-
-              {/* LOGIN METHOD TABS */}
-
-              <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMethod("email");
-                    setError("");
-                  }}
-                  className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all duration-200 ${method === "email"
-                    ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70"
-                    : "text-slate-500 hover:text-slate-800"
-                    }`}
-                >
-                  <Mail className="size-4" />
-                  Email
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMethod("mobile");
-                    setError("");
-                  }}
-                  className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all duration-200 ${method === "mobile"
-                    ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70"
-                    : "text-slate-500 hover:text-slate-800"
-                    }`}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    className="size-4"
-                    aria-hidden="true"
-                  >
-                    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-                    <path d="M10 18h4" />
-                  </svg>
-                  Mobile
-                </button>
-              </div>
-
-              {/* LOGIN FORM */}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-
-                {method === "email" ? (
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="email"
-                      className="text-sm font-semibold text-slate-700"
-                    >
-                      Registered email address
-                    </Label>
-
-                    <div className="relative">
-                      <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400" />
-
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        autoComplete="email"
-                        disabled={isLoading}
-                        className="h-12 rounded-xl border-slate-200 bg-slate-50/70 pl-12 text-sm shadow-none transition-all placeholder:text-slate-400 focus-visible:border-orange-400 focus-visible:ring-orange-400/20"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="mobile-number"
-                      className="text-sm font-semibold text-slate-700"
-                    >
-                      Registered mobile number
-                    </Label>
-
-                    <div className="phone-input-shell flex h-12 items-center rounded-xl border border-slate-200 bg-slate-50/70 px-3 transition-all focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-400/20">
-                      <PhoneInput
-                        id="mobile-number"
-                        international
-                        defaultCountry={selectedCountry}
-                        onCountryChange={(country) => {
-                          if (country) {
-                            setSelectedCountry(country);
-                          }
-                        }}
-                        countryCallingCodeEditable={false}
-                        value={phoneNumber}
-                        onChange={(value) => {
-                          setPhoneNumber(value);
-                          setError("");
-                        }}
-                        disabled={isLoading}
-                        placeholder="Enter mobile number"
-                        className="flex w-full items-center gap-2"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* ERROR */}
-
-                {error && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
-                  >
-                    <span className="mt-1.5 size-2 shrink-0 rounded-full bg-red-500" />
-                    <p>{error}</p>
-                  </div>
-                )}
-
-                {/* SUBMIT */}
-
-                <Button
-                  type="submit"
-                  disabled={isLoading}
-                  className="group h-12 w-full rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 hover:shadow-xl hover:shadow-orange-500/25 disabled:translate-y-0 disabled:opacity-60"
-                >
-                  {isLoading ? (
-                    <>
-                      <span className="mr-2 size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                      Sending verification code...
-                    </>
-                  ) : (
-                    <>
-                      Send verification code
-                      <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
-                    </>
-                  )}
-                </Button>
-              </form>
-
-              {/* SECURITY NOTE */}
-
-              <div className="mt-5 flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3">
-                <LockKeyhole className="mt-0.5 size-4 shrink-0 text-slate-400" />
-
-                <p className="text-xs leading-5 text-slate-500">
-                  Your account is protected with OTP verification. Never share
-                  your verification code with anyone.
-                </p>
-              </div>
-            </div>
-
-          </section>
+          <AppFooter />
         </div>
 
-        <AppFooter />
-      </div>
-
-      {/* Phone input styling */}
-      <style jsx global>{`
+        {/* Phone input styling */}
+        <style jsx global>{`
         .phone-input-shell .PhoneInput {
           width: 100%;
           display: flex;
@@ -723,7 +736,7 @@ export default function LoginPage() {
           opacity: 0.6;
         }
       `}</style>
-    </main>
+      </main>
     </>
   );
 }

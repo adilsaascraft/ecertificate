@@ -1,5 +1,6 @@
 
-import { Award, Headset, Phone, Mail } from "lucide-react";
+import { Award, Headset, Phone, Mail, MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 interface AppFooterProps {
   className?: string;
@@ -72,6 +73,17 @@ export function AppFooter({
           >
             <Mail className="size-4" />
             adil.rasheed@saascraft.studio
+          </a>
+
+          <a
+            href="https://wa.me/919616316925"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Send WhatsApp message to Technical Support"
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-extrabold tracking-wide text-emerald-300 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+          >
+            <WhatsAppIcon className="size-6 shrink-0" />
+            Send WhatsApp Message
           </a>
         </div>
 
