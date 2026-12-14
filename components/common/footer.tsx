@@ -33,13 +33,23 @@ export function AppFooter({
             Mr. Sathwik V
           </p>
 
-          <a
-            href="tel:+919397055082"
-            className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
-          >
-            <Phone className="size-4" />
-            +91 93970 55082
-          </a>
+          <div className="mt-2 flex flex-col items-center gap-2 sm:items-end">
+            <a
+              href="tel:+919397055082"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
+            >
+              <Phone className="size-4" />
+              +91 93970 55082
+            </a>
+
+            <a
+              href="mailto:sathwik.v@saascraft.studio"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
+            >
+              <Mail className="size-4" />
+              sathwik.v@saascraft.studio
+            </a>
+          </div>
         </div>
 
         {/* Technical Support — Center */}
