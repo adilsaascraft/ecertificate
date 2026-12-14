@@ -25,6 +25,7 @@ export function AppFooter({
         <div className="order-1 text-center sm:col-start-3 sm:text-right">
           <div className="flex items-center justify-center gap-2 sm:justify-end">
             <Headset className="size-4 text-[#e4c47f]" />
+
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#e8c77b]">
               Certificate Support
             </p>
@@ -35,13 +36,6 @@ export function AppFooter({
           </p>
 
           <div className="mt-2 flex flex-col items-center gap-2 sm:items-end">
-            <a
-              href="tel:+919397055082"
-              className="inline-flex items-center gap-2 rounded-full border border-[#d8b36b]/30 bg-[#d8b36b]/10 px-4 py-2 text-sm font-extrabold tracking-wide text-[#f0d795] transition-all duration-200 hover:border-[#e8c77b] hover:bg-[#d8b36b]/20 hover:text-white"
-            >
-              <Phone className="size-4" />
-              +91 93970 55082
-            </a>
 
             <a
               href="mailto:sathwik.v@saascraft.studio"
@@ -49,6 +43,17 @@ export function AppFooter({
             >
               <Mail className="size-4" />
               sathwik.v@saascraft.studio
+            </a>
+
+            <a
+              href="https://wa.me/919397055082"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Send WhatsApp message to Certificate Support"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-extrabold tracking-wide text-emerald-300 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+            >
+              <WhatsAppIcon className="size-6 shrink-0" />
+              Send WhatsApp Message
             </a>
           </div>
         </div>
