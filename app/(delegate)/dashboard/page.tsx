@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock3,
   Download,
+  ExternalLink,
   FileCheck2,
   FileText,
   Loader2,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserRound,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -93,7 +95,7 @@ const MOTION_CSS = `
 export default function DelegateDashboardPage() {
   const router = useRouter();
   const logout = useDelegateAuthStore((state) => state.logout);
-
+  const [isCmeNoticeOpen, setIsCmeNoticeOpen] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [initialLoading, setInitialLoading] = useState(true);
@@ -153,6 +155,50 @@ export default function DelegateDashboardPage() {
     void load();
   }, [load]);
 
+
+  useEffect(() => {
+    if (initialLoading) return;
+
+    // Do not show the announcement when the user is not authenticated.
+    if (!getAccessToken()) return;
+
+    const dismissed = sessionStorage.getItem("cme-notice-dismissed");
+
+    if (!dismissed) {
+      setIsCmeNoticeOpen(true);
+    }
+  }, [initialLoading]);
+
+  const handleCloseCmeNotice = () => {
+    sessionStorage.setItem("cme-notice-dismissed", "true");
+    setIsCmeNoticeOpen(false);
+  };
+
+
+
+  useEffect(() => {
+    if (!isCmeNoticeOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        handleCloseCmeNotice();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isCmeNoticeOpen]);
+
   const downloaded = useMemo(
     () => certificates.filter((item) => item.isDownloaded).length,
     [certificates],
@@ -193,6 +239,7 @@ export default function DelegateDashboardPage() {
     return (
       <main className="grid min-h-screen place-items-center bg-[#f7f6f2]">
         <style>{MOTION_CSS}</style>
+
 
         <div className="portal-enter flex flex-col items-center gap-5">
           <div className="relative grid size-[68px] place-items-center rounded-[22px] bg-[#17243b] shadow-xl shadow-[#17243b]/15">
@@ -242,6 +289,131 @@ export default function DelegateDashboardPage() {
   return (
     <main className="min-h-screen bg-[#f7f6f2] text-[#17243b]">
       <style>{MOTION_CSS}</style>
+
+      {/* CME CREDIT POINT ANNOUNCEMENT */}
+      {isCmeNoticeOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#101b35]/70 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              handleCloseCmeNotice();
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cme-notice-title"
+            aria-describedby="cme-notice-description"
+            className="relative my-auto w-full max-w-md overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_30px_100px_rgba(0,0,0,0.3)] sm:rounded-[28px]"
+          >
+            {/* Decorative header */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#142139] via-[#1e304d] to-[#304766] px-6 pb-8 pt-8 text-white sm:px-8 sm:pb-9 sm:pt-9">
+              <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full border border-[#e8c77b]/15" />
+              <div className="pointer-events-none absolute -right-7 -top-12 size-36 rounded-full border border-[#e8c77b]/15" />
+
+              {/* Close button */}
+              <button
+                type="button"
+                onClick={handleCloseCmeNotice}
+                aria-label="Close announcement"
+                className="absolute right-4 top-4 z-20 grid size-9 place-items-center rounded-full border border-white/15 bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c77b] sm:right-5 sm:top-5"
+              >
+                <X className="size-4" />
+              </button>
+
+              <div className="relative z-10">
+                <div className="mb-5 grid size-14 place-items-center rounded-2xl border border-[#e8c77b]/25 bg-[#e8c77b]/10 text-[#e8c77b] shadow-lg shadow-black/10">
+                  <Award className="size-7" strokeWidth={1.7} />
+                </div>
+
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#e8c77b]/25 bg-[#e8c77b]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f0d99e]">
+                  <Sparkles className="size-3" />
+                  Important Announcement
+                </span>
+
+                <h2
+                  id="cme-notice-title"
+                  className="mt-5 max-w-sm text-[25px] font-bold leading-tight tracking-tight text-white sm:text-[30px]"
+                >
+                  CME Credit Point Certificate
+                </h2>
+
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  An important update regarding your CME credit point certificate.
+                </p>
+              </div>
+
+              <div className="pointer-events-none absolute -bottom-12 -left-10 size-32 rounded-full bg-[#d8b36b]/10 blur-3xl" />
+            </div>
+
+            {/* Content */}
+            <div className="px-6 py-6 sm:px-8 sm:py-7">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-[#e8e2d5] bg-[#faf8f3] p-4 sm:p-5">
+                <div className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-[#17243b] text-[#e8c77b]">
+                  <ShieldCheck className="size-5" />
+                </div>
+
+                <p
+                  id="cme-notice-description"
+                  className="text-[13px] leading-6 text-[#46536a] sm:text-sm"
+                >
+                  The <strong className="font-bold text-[#17243b]">CME Credit Point Certificate</strong> will be sent directly by the{" "}
+                  <strong className="font-bold text-[#17243b]">
+                    Telangana Medical Council
+                  </strong>.
+                </p>
+              </div>
+
+              <div className="mt-5">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                  Official website
+                </p>
+
+                <a
+                  href="https://onlinetsmc.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#e8e4da] bg-white px-4 py-3 transition-colors hover:border-[#c5a76b] hover:bg-[#faf8f3]"
+                >
+                  <span className="truncate text-sm font-semibold text-[#17243b]">
+                    onlinetsmc.in
+                  </span>
+                  <ExternalLink className="size-4 shrink-0 text-[#a47c3d] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+
+              <Button
+                type="button"
+                onClick={() => {
+                  window.open(
+                    "https://onlinetsmc.in",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }}
+                className="mt-6 h-12 w-full rounded-xl bg-gradient-to-r from-[#17243b] to-[#304766] text-sm font-bold text-white shadow-lg shadow-[#17243b]/15 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              >
+                Visit Telangana Medical Council
+                <ExternalLink className="ml-2 size-4" />
+              </Button>
+
+              <button
+                type="button"
+                onClick={handleCloseCmeNotice}
+                className="mt-3 h-10 w-full rounded-xl text-xs font-semibold text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#17243b]"
+              >
+                Continue to Certificate Portal
+              </button>
+
+              <p className="mt-3 text-center text-[10px] leading-5 text-slate-400">
+                This announcement is regarding CME credit points and is separate
+                from your AROICON participation certificates.
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#142139]/95 text-white shadow-lg shadow-[#142139]/5 backdrop-blur-xl">
@@ -317,7 +489,7 @@ export default function DelegateDashboardPage() {
               </p>
 
               <h1 className="mt-2 max-w-2xl break-words text-[32px] font-semibold leading-tight tracking-[-0.035em] sm:text-[42px] lg:text-[46px]">
-               {profile?.name ?? "Delegate"}
+                {profile?.name ?? "Delegate"}
               </h1>
 
               <p className="mt-4 max-w-xl text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-7">
