@@ -25,6 +25,7 @@ import {
   Trophy,
   FileText,
   BadgeCheck,
+  Medal,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -173,8 +174,8 @@ export default function LoginPage() {
 
         <div className="relative flex w-full max-w-6xl flex-col gap-5">
 
+
           {/* CERTIFICATE ANNOUNCEMENT + DIALOG */}
-          {/* Move the complete Dialog block here */}
 
           <Dialog>
             {/* CERTIFICATE ANNOUNCEMENT */}
@@ -230,25 +231,27 @@ export default function LoginPage() {
                   </DialogTitle>
 
                   <DialogDescription className="max-w-xl text-sm leading-6 text-slate-300">
-                    Explore the certificate categories currently listed in the portal. Individual download availability depends on your eligibility.
+                    Explore the certificate categories currently listed in the portal.
+                    Individual download availability depends on your eligibility.
                   </DialogDescription>
                 </DialogHeader>
 
                 <div className="relative z-10 mt-5 flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
                     <CheckCircle2 className="size-3.5" />
-                    6 Available
+                    14 Available
                   </span>
 
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
                     <Clock3 className="size-3.5" />
-                    5 Coming Soon
+                    2 Coming Soon
                   </span>
                 </div>
               </div>
 
               {/* SCROLLABLE CONTENT */}
               <div className="@container min-h-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-7 sm:py-6">
+
                 {/* AVAILABLE CERTIFICATES */}
                 <section>
                   <div className="mb-3 flex items-center gap-2">
@@ -272,28 +275,77 @@ export default function LoginPage() {
                           "Certificate of participation for delegates.",
                         icon: Users,
                       },
-
                       {
                         title: "Judge – Oral & Poster",
-                        description: "Certificate of appreciation for judges of oral and poster presentations.",
+                        description:
+                          "Certificate of appreciation for judges who reviewed oral and poster presentations.",
                         icon: Gavel,
                       },
                       {
                         title: "AROICON 2026 National Quiz Competition",
-                        description: "Certificate acknowledging participation in the national quiz competition.",
+                        description:
+                          "Certificate acknowledging participation in the AROICON 2026 National Quiz Competition.",
                         icon: Trophy,
                       },
                       {
                         title: "Poster Proffered Paper",
                         description:
-                          "Presented poster proffered paper. Paper title required.",
+                          "Certificate for presenting a poster proffered paper. Paper title included.",
                         icon: FileText,
                       },
                       {
                         title: "Oral Proffered Paper",
                         description:
-                          "Presented oral proffered paper. Paper title required.",
+                          "Certificate for presenting an oral proffered paper. Paper title included.",
                         icon: Presentation,
+                      },
+                      {
+                        title: "Faculty – Breast Contouring Workshop",
+                        description:
+                          "Certificate of appreciation for faculty participation in the Breast Contouring Workshop.",
+                        icon: GraduationCap,
+                      },
+                      {
+                        title: "Delegate – Breast Contouring Workshop",
+                        description:
+                          "Certificate of participation as a delegate in the Breast Contouring Workshop.",
+                        icon: Users,
+                      },
+                      {
+                        title: "YROF 2026 Shark Tank Session",
+                        description:
+                          "Certificate for participating and pitching in the YROF 2026 Shark Tank Session.",
+                        icon: Trophy,
+                      },
+                      {
+                        title: "Best Proffered Paper for Members (40 - 50 years)",
+                        description:
+                          "Certificate recognizing the Best Proffered Paper for members aged 40 to 50 years. Paper title included.",
+                        icon: Award,
+                      },
+                      {
+                        title: "Best Proffered Paper for Members (under 40 years)",
+                        description:
+                          "Certificate recognizing the Best Proffered Paper for members under 40 years. Paper title included.",
+                        icon: Award,
+                      },
+                      {
+                        title: "Dr. K. T. Bhowmik Young Doctor Award",
+                        description:
+                          "Certificate recognizing the recipient of the Dr. K. T. Bhowmik Young Doctor Award. Paper title included.",
+                        icon: Award,
+                      },
+                      {
+                        title: "Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal",
+                        description:
+                          "Certificate recognizing the recipient of the Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal. Paper title included.",
+                        icon: Medal,
+                      },
+                      {
+                        title: "Gold Medal Medical Physics under 40 years",
+                        description:
+                          "Certificate recognizing the Gold Medal in Medical Physics for members under 40 years. Paper title included.",
+                        icon: Medal,
                       },
                     ].map((item) => {
                       const Icon = item.icon;
@@ -312,11 +364,9 @@ export default function LoginPage() {
                               {item.title}
                             </p>
 
-                            {item.description && (
-                              <p className="mt-1 text-xs leading-5 text-slate-500">
-                                {item.description}
-                              </p>
-                            )}
+                            <p className="mt-1 text-xs leading-5 text-slate-500">
+                              {item.description}
+                            </p>
 
                             <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
                               <BadgeCheck className="size-3" />
@@ -342,27 +392,16 @@ export default function LoginPage() {
                     {[
                       {
                         title: "Faculty – ADCO Pre-Conference Workshop",
+                        description:
+                          "Faculty certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
                         icon: GraduationCap,
                       },
                       {
                         title: "Delegate – ADCO Pre-Conference Workshop",
+                        description:
+                          "Delegate certificate for the AROI (ICRO) ADCO Pre-Conference Workshop.",
                         icon: Users,
                       },
-
-                      {
-                        title: "Faculty – Breast Contouring Workshop",
-                        icon: GraduationCap,
-                      },
-                      {
-                        title: "Delegate – Breast Contouring Workshop",
-                        icon: Users,
-                      },
-                      {
-                        title: "YROF 2026 Shark Tank Session",
-                        description: "Participated and pitched in the session.",
-                        icon: Trophy,
-                      },
-
                     ].map((item) => {
                       const Icon = item.icon;
 
@@ -380,11 +419,9 @@ export default function LoginPage() {
                               {item.title}
                             </p>
 
-                            {item.description && (
-                              <p className="mt-1 text-xs leading-5 text-slate-500">
-                                {item.description}
-                              </p>
-                            )}
+                            <p className="mt-1 text-xs leading-5 text-slate-500">
+                              {item.description}
+                            </p>
 
                             <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
                               <Clock3 className="size-3" />
@@ -401,11 +438,12 @@ export default function LoginPage() {
               {/* FOOTER */}
               <DialogFooter className="shrink-0 border-t border-slate-200 bg-white px-5 py-3 sm:px-7">
                 <p className="text-center text-xs leading-5 text-slate-500 sm:text-left">
-                  More certificate categories will be available soon.
+                  ADCO Pre-Conference Workshop certificates will be available soon.
                 </p>
               </DialogFooter>
             </DialogContent>
           </Dialog>
+
 
 
           <div className="relative grid w-full overflow-hidden rounded-[24px] border border-white/70 bg-white shadow-[0_30px_100px_-30px_rgba(15,23,42,0.22)] lg:grid-cols-[1.05fr_0.95fr]">

@@ -22,7 +22,7 @@ export interface CertificateConfig {
 }
 
 // ============================================================
-// CERTIFICATE CATEGORIES — 11 CERTIFICATES
+// CERTIFICATE CATEGORIES — 16 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATES = [
@@ -96,6 +96,46 @@ export const CERTIFICATES = [
     titleLabel: "Paper Title",
     titlePlaceholder: "Enter the paper title",
   },
+  {
+    key: "bestProfferedPaperMembers4050",
+    name: "Best Proffered Paper for Members (40 - 50 years)",
+    description: "Certificate for Best Proffered Paper recognition for members aged 40 to 50 years.",
+    requiresPaperTitle: true,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the proffered paper title",
+  },
+  {
+    key: "bestProfferedPaperMembersUnder40",
+    name: "Best Proffered Paper for Members (under 40 years)",
+    description: "Certificate for Best Proffered Paper recognition for members under 40 years.",
+    requiresPaperTitle: true,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the proffered paper title",
+  },
+  {
+    key: "drKTBhowmikYoungDoctorAward",
+    name: "Dr. K. T. Bhowmik Young Doctor Award",
+    description: "Certificate for the Dr. K. T. Bhowmik Young Doctor Award.",
+    requiresPaperTitle: true,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the paper title",
+  },
+  {
+    key: "drMCPantDrMSGujralGoldMedal",
+    name: "Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal",
+    description: "Certificate for the Dr. M. C. Pant - Dr. M. S. Gujral Gold Medal.",
+    requiresPaperTitle: true,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the paper title",
+  },
+  {
+    key: "goldMedalMedicalPhysicsUnder40",
+    name: "Gold Medal Medical Physics under 40 years",
+    description: "Certificate for the Gold Medal in Medical Physics for members under 40 years.",
+    requiresPaperTitle: true,
+    titleLabel: "Paper Title",
+    titlePlaceholder: "Enter the paper title",
+  },
 ] as const satisfies readonly CertificateConfig[];
 
 // ============================================================
@@ -105,7 +145,7 @@ export const CERTIFICATES = [
 export type CertificateKey =
   (typeof CERTIFICATES)[number]["key"];
 
-export const CERTIFICATE_COUNT_EXPECTED = 11;
+export const CERTIFICATE_COUNT_EXPECTED = 16;
 
 export const CURRENT_CERTIFICATE_COUNT = CERTIFICATES.length;
 

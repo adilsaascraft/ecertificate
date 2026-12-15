@@ -61,7 +61,7 @@ const PRESENTATION_PAPER_TITLE: CertificatePaperTitlePosition = {
 };
 
 // ============================================================
-// CERTIFICATE PDF TEMPLATES — 11 CERTIFICATES
+// CERTIFICATE PDF TEMPLATES — 16 CERTIFICATES
 // ============================================================
 
 export const CERTIFICATE_TEMPLATES: Record<
@@ -69,27 +69,27 @@ export const CERTIFICATE_TEMPLATES: Record<
   CertificateTemplateConfig
 > = {
   adcoFaculty: {
-  fileName: "adcoFaculty.pdf",
-  layout: "appreciation",
-  name: {
-    centerX: 430,
-    y: 332,
-    maxWidth: 480,
-    fontSize: 30,
-    minFontSize: 18,
+    fileName: "adcoFaculty.pdf",
+    layout: "appreciation",
+    name: {
+      centerX: 430,
+      y: 332,
+      maxWidth: 480,
+      fontSize: 30,
+      minFontSize: 18,
+    },
   },
-},
 
   adcoDelegate: {
     fileName: "adcoDelegate.pdf",
     layout: "appreciation",
     name: {
-    centerX: 430,
-    y: 332,
-    maxWidth: 480,
-    fontSize: 30,
-    minFontSize: 18,
-  },
+      centerX: 430,
+      y: 332,
+      maxWidth: 480,
+      fontSize: 30,
+      minFontSize: 18,
+    },
   },
 
   oralPosterJudge: {
@@ -143,6 +143,41 @@ export const CERTIFICATE_TEMPLATES: Record<
 
   oralProfferedPaper: {
     fileName: "oralProfferedPaper.pdf",
+    layout: "presentation",
+    name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  },
+
+  bestProfferedPaperMembers4050: {
+    fileName: "bestProfferedPaperMembers4050.pdf",
+    layout: "presentation",
+    name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  },
+
+  bestProfferedPaperMembersUnder40: {
+    fileName: "bestProfferedPaperMembersUnder40.pdf",
+    layout: "presentation",
+    name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  },
+
+  drKTBhowmikYoungDoctorAward: {
+    fileName: "drKTBhowmikYoungDoctorAward.pdf",
+    layout: "presentation",
+    name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  },
+
+  drMCPantDrMSGujralGoldMedal: {
+    fileName: "drMCPantDrMSGujralGoldMedal.pdf",
+    layout: "presentation",
+    name: { ...PRESENTATION_NAME },
+    paperTitle: { ...PRESENTATION_PAPER_TITLE },
+  },
+
+  goldMedalMedicalPhysicsUnder40: {
+    fileName: "goldMedalMedicalPhysicsUnder40.pdf",
     layout: "presentation",
     name: { ...PRESENTATION_NAME },
     paperTitle: { ...PRESENTATION_PAPER_TITLE },
