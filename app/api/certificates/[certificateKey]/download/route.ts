@@ -466,7 +466,7 @@ export async function GET(
     console.error("[CERTIFICATE_DOWNLOAD_ERROR]", error);
 
     return apiError(
-      "Unable to generate your certificate. Please try again later.",
+      "Unable to generate your certificate. Please contact technical support team.",
       { status: 500 },
     );
   }
