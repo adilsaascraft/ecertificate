@@ -165,6 +165,7 @@ function drawDelegateName(
  * This function never draws "Titled".
  * Long titles wrap to a maximum of two lines.
  */
+
 function drawPaperTitle(
   page: ReturnType<PDFDocument["getPages"]>[number],
   paperTitle: string,
@@ -174,15 +175,21 @@ function drawPaperTitle(
   const title = paperTitle.trim();
   const maxWidth = position.rightX - position.startX;
 
-  let fontSize: number = position.fontSize;
+  const MIN_PAPER_TITLE_FONT_SIZE = 7;
+
+  let fontSize = position.fontSize;
   let lines = wrapText(title, font, fontSize, maxWidth);
 
-  // Reduce font size only when the title needs more than two lines.
+  // Automatically reduce font size until the title fits within 2 lines.
   while (
     lines.length > 2 &&
-    fontSize > position.minFontSize
+    fontSize > MIN_PAPER_TITLE_FONT_SIZE
   ) {
-    fontSize -= 0.5;
+    fontSize = Math.max(
+      MIN_PAPER_TITLE_FONT_SIZE,
+      fontSize - 0.5,
+    );
+
     lines = wrapText(title, font, fontSize, maxWidth);
   }
 
@@ -192,7 +199,7 @@ function drawPaperTitle(
     );
   }
 
-  // Both lines remain aligned with the printed "Titled" label.
+  // Draw the title using the calculated font size.
   lines.forEach((line, index) => {
     page.drawText(line.trim(), {
       x: position.startX,
@@ -202,6 +209,7 @@ function drawPaperTitle(
     });
   });
 }
+
 
 // =========================================================
 // PDF GENERATION
